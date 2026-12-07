@@ -28,6 +28,7 @@ public class saveTheDog {
             if (questCompleted) {
                 player.changePoints(10);
                 System.out.println("You earned 10 reward points. Total: " + player.getPoints());
+                saveTheForest.start(player, input);
             } else {
                 System.out.println("Please answer yes or no to continue.");
             }
