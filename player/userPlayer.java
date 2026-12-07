@@ -4,12 +4,20 @@ public class userPlayer {
     //player health
     //player inventory?
     //player luck calculator
-    
+    //player points
     private int intelligence = 0;
     private int strength = 0;
-    private int points = 10;
+    private int points = 0;
     private int health = 100;
+    private String playerName;
+// constructor
+    public void setPlayerName(String name) {
+        playerName = name;
+    }
 
+    public String getPlayerName() {
+        return playerName;
+    }
 
 
     public int getIntelligence() {
@@ -28,7 +36,7 @@ public class userPlayer {
         return health;
     }
 
-
+// methods to change player stats
     public void changeIntelligence(int amount) {
         intelligence = Math.max(0, Math.min(10, intelligence + amount));
     }
