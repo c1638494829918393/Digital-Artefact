@@ -1,6 +1,6 @@
 import java.util.Scanner;
 //import java.util.Random;
-import java.util.ArrayList;
+//import java.util.ArrayList;
 
 public class menu {
 
@@ -18,7 +18,7 @@ public class menu {
     static int questTotal = 4;
 
     //inventory variables
-    ArrayList<String> Armour
+    //ArrayList<String> Armour
     // array list - basic armour kit (wood sword, wood armour, copper sword)
 
     public static void main(String[] args) {
