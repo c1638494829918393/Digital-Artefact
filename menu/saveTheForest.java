@@ -3,19 +3,41 @@ import java.util.Scanner;
 public class saveTheForest {
 
     public static void start(userPlayer player, Scanner input) {
+        // create an enemy instance for the fight
+       // String playerChoice;
+        enemy enemy = new enemy(50, 10, 5);
 
-         enemy enemy = new enemy(50, 10, 5);
-
+        // display the quest narrative
         System.out.println(
                 "You walk onwards, shuffling through the thick branches, you regret not taking the main path to the Village\n"
-                        + "Reaching towards");
+                        + "Reaching towards the foot, you see a large group of wolves, stood on their hind legs\n"
+                        + "they are stood in armour, one is scratching its head holding a gas can, another holding a torch....\n"
+                        + "they notice you\n"
+                        + "they are growing angsty, talking about how you have noticed their plans to start a fire in the forst\n"
+                        + "you didnt even realise until they said this...");
+        System.out.println(" 'Oi...,' the leader of this pack yells out, 'whaddiya want ");
 
-        fight(player, input, player.getHealth(), enemy.getEnemyHealth(), player.getIntelligence(), player.getStrength());
+        System.out.println("Press 1 for 'I want to know what you are doing'");
+        System.out.println("Press 2 for 'Thinking about wolf meat' (this will start a fight...) ");
+
+         playerChoice = input.nextLine();
+        switch (playerChoice) {
+            case "1":
+                System.out.println("we are burning this place down");
+                break;
+            case "2":
+                fight(player, input, player.getHealth(), player.getIntelligence(), player.getStrength(), enemy);
+                break;
+        }
+
+        // start the fight with the enemy
+        fight(player, input, player.getHealth(), player.getIntelligence(), player.getStrength(), enemy);
     }
 
-    static void fight(userPlayer player, Scanner input, int playerHealth, int enemyHealth, int intelligence,
-            int strength) {
+    // method to handle the fight sequence
+    static void fight(userPlayer player, Scanner input, int playerHealth, int intelligence,
+            int strength, enemy enemy) {
         System.out.println("starting fight...");
-        fight.start(player.getPlayerName(), playerHealth, enemyHealth, intelligence, strength);
+        fight.start(player.getPlayerName(), playerHealth, enemy, intelligence, strength);
     }
 }
