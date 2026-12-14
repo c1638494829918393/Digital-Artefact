@@ -4,7 +4,7 @@ public class saveTheForest {
 
     public static void start(userPlayer player, Scanner input) {
         // create an enemy instance for the fight
-       // String playerChoice;
+        String playerChoice;
         enemy enemy = new enemy(50, 10, 5);
 
         // display the quest narrative
@@ -30,8 +30,6 @@ public class saveTheForest {
                 break;
         }
 
-        // start the fight with the enemy
-        fight(player, input, player.getHealth(), player.getIntelligence(), player.getStrength(), enemy);
     }
 
     // method to handle the fight sequence
@@ -40,4 +38,7 @@ public class saveTheForest {
         System.out.println("starting fight...");
         fight.start(player.getPlayerName(), playerHealth, enemy, intelligence, strength);
     }
+
+
+
 }
