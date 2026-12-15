@@ -3,8 +3,8 @@ import java.util.Scanner;
 
 public class fight{
 
-    public static void start(String playerName, int playerHealth, enemy enemy, int intelligence, int strength ) {
-        Scanner input = new Scanner(System.in);
+    public static void start(String playerName, int playerHealth, enemy enemy, int intelligence, int strength,
+            Scanner input) {
         while (playerHealth > 0 && enemy.getEnemyHealth() > 0) {
             System.out.println(playerName + "'s Health: " + playerHealth);
             System.out.println("Enemy's Health: " + enemy.getEnemyHealth());
@@ -28,6 +28,7 @@ public class fight{
                 System.out.println("The enemy attacks " + playerName + " for " + enemyDamage + " damage!");
             }
         }
+        input.nextLine();
         if (playerHealth <= 0) {
             System.out.println(playerName + " has been defeated!");
         } else {

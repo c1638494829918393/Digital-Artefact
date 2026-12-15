@@ -20,7 +20,7 @@ public class saveTheForest {
         System.out.println("Press 1 for 'I want to know what you are doing'");
         System.out.println("Press 2 for 'Thinking about wolf meat' (this will start a fight...) ");
 
-         playerChoice = input.nextLine();
+         playerChoice = input.nextLine().trim();
         switch (playerChoice) {
             case "1":
                 savetheforestP.start(player, input);
@@ -28,6 +28,8 @@ public class saveTheForest {
             case "2":
                 fight(player, input, player.getHealth(), player.getIntelligence(), player.getStrength(), enemy);
                 break;
+            default:
+                System.out.println("Please choose 1 or 2.");
         }
 
     }
@@ -36,7 +38,11 @@ public class saveTheForest {
     static void fight(userPlayer player, Scanner input, int playerHealth, int intelligence,
             int strength, enemy enemy) {
         System.out.println("starting fight...");
-        fight.start(player.getPlayerName(), playerHealth, enemy, intelligence, strength);
+        fight.start(player.getPlayerName(), playerHealth, enemy, intelligence, strength, input);
+        if (enemy.getEnemyHealth() <= 0) {
+            player.changeStrength(10);
+            savetheCastle.start(player, input);
+        }
     }
 
     static void savetheforestP(userPlayer player, Scanner input) {
