@@ -41,6 +41,8 @@ public class saveTheForest {
         fight.start(player.getPlayerName(), playerHealth, enemy, intelligence, strength, input);
         if (enemy.getEnemyHealth() <= 0) {
             player.changeStrength(10);
+            player.earnPoints(10);
+            player.setQuestProgress(3);
             savetheCastle.start(player, input);
         }
     }

@@ -30,6 +30,7 @@ public class savetheCastle {
         fight.start(player.getPlayerName(), playerHealth, enemy, intelligence, strength, input);
         if (enemy.getEnemyHealth() <= 0) {
             System.out.println("With the wolves defeated, you alert the lord about the attack.");
+            player.setQuestProgress(4);
         }
     }
 

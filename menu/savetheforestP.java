@@ -18,15 +18,21 @@ public class savetheforestP {
             if (player.getIntelligence() >= 10) {
                 System.out.println("You convince the wolves immediately.");
                 player.changeIntelligence(10);
+                player.earnPoints(10);
+                player.setQuestProgress(3);
                 savetheCastle.start(player, input);
             } else {
                 System.out.println("Your words aren't convincing enough. Choose another response:");
                 System.out.println("1. Think about the environment. Aren't you environmentally conscious?");
                 System.out.println("2. Once you start the fire, you won't be able to control how fast it spreads.");
 
+
                 String response = input.nextLine().trim();
                 int persuasionLayer = 0;
-                while (response.equals("1")) {
+
+                // the loop stops after 2 rounds of explaining, otherwise pressing 1 would repeat forever
+                while (response.equals("1") && persuasionLayer < 2) {
+                
                     if (persuasionLayer == 0) {
                         System.out.println("You ask the wolves to think about the forest they call home.");
                         System.out.println("They pause, but ask how the fire would affect their pack.");
@@ -41,7 +47,7 @@ public class savetheforestP {
                     persuasionLayer++;
                 }
 
-                if (response.equals("2")) {
+                    if (response.equals("1") || response.equals("2")) {
                     System.out.println("The wolves realize the fire could destroy their home.");
                     System.out.println(
                             "You successfully negotiate with the wolves, and they agree not to start the fire.");

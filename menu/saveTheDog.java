@@ -17,6 +17,7 @@ public class saveTheDog {
             if (response.equalsIgnoreCase("yes") || response.equalsIgnoreCase("y")) {
                 System.out.println("you carefully reach out and free the pup, it yelps as a thank you and runs off into the bushes, you feel smarter somehow");
                 player.changeIntelligence(+10);
+                player.changeStrength(+10);
                 questCompleted = true;
             } else if (response.equalsIgnoreCase("no") || response.equalsIgnoreCase("n")) {
                 System.out.println("you walk away, its not your buisness");
@@ -25,9 +26,9 @@ public class saveTheDog {
                 questCompleted = true;
             }
 
-            if (questCompleted) {
-                player.changePoints(10);
-                System.out.println("You earned 10 reward points. Total: " + player.getPoints());
+                if (questCompleted) {
+                player.earnPoints(10);
+                player.setQuestProgress(2);
                 saveTheForest.start(player, input);
             } else {
                 System.out.println("Please answer yes or no to continue.");

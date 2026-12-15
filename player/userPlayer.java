@@ -52,9 +52,15 @@ public class userPlayer {
     public void changeHealth(int amount) {
         health = Math.max(0, Math.min(100, health + amount));
     }
-
+    
     public void changePoints(int amount) {
         points = Math.max(0, points + amount);
+    }
+
+    // method to earn points and display the total
+    public void earnPoints(int amount) {
+        changePoints(amount);
+        System.out.println("You earned " + amount + " reward points. Total: " + points);
     }
 
     public void changeStrength(int amount) {
