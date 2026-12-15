@@ -23,7 +23,7 @@ public class saveTheForest {
          playerChoice = input.nextLine();
         switch (playerChoice) {
             case "1":
-                System.out.println("we are burning this place down");
+                savetheforestP.start(player, input);
                 break;
             case "2":
                 fight(player, input, player.getHealth(), player.getIntelligence(), player.getStrength(), enemy);
@@ -37,6 +37,10 @@ public class saveTheForest {
             int strength, enemy enemy) {
         System.out.println("starting fight...");
         fight.start(player.getPlayerName(), playerHealth, enemy, intelligence, strength);
+    }
+
+    static void savetheforestP(userPlayer player, Scanner input) {
+        savetheforestP.start(player, input);
     }
 
 
