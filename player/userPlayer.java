@@ -10,6 +10,7 @@ public class userPlayer {
     private int points = 0;
     private int health = 100;
     private String playerName;
+    private int questProgress = 1; // which quest the player is on, 1 = save the pup
 // constructor
     public void setPlayerName(String name) {
         playerName = name;
@@ -34,6 +35,13 @@ public class userPlayer {
 
     public int getHealth() {
         return health;
+    }
+        public int getQuestProgress() {
+        return questProgress;
+    }
+
+    public void setQuestProgress(int quest) {
+        questProgress = quest;
     }
 
 // methods to change player stats

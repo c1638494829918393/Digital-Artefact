@@ -57,7 +57,7 @@ public class menu {
                     firstQuest(player, input);
                     break;
                 case 2:
-                    questList();
+                    questList.printQuests(player.getQuestProgress());
                     break;
                 case 3:
                     shop();
@@ -87,9 +87,7 @@ public class menu {
         saveTheDog.start(player, input);
     }
 
-    static void questList() {
-        System.out.println("Listing quests");
-    }
+    
     static void shop() {
         System.out.println("Going to the shop");
     }

@@ -9,7 +9,8 @@ public class savetheforestP {
 
         System.out.println("What do you say?");
         System.out.println("1. Don't you live in the forest? You will just end up burning your home down");
-        System.out.println("2. you wolves are so dumb maybe you should just burn the forest down and save the world from your genetics");
+        System.out.println(
+                "2. you wolves are so dumb maybe you should just burn the forest down and save the world from your genetics");
 
         String choice = input.nextLine().trim();
 
@@ -42,7 +43,8 @@ public class savetheforestP {
 
                 if (response.equals("2")) {
                     System.out.println("The wolves realize the fire could destroy their home.");
-                    System.out.println("You successfully negotiate with the wolves, and they agree not to start the fire.");
+                    System.out.println(
+                            "You successfully negotiate with the wolves, and they agree not to start the fire.");
                     player.changeIntelligence(10);
                     savetheCastle.start(player, input);
                 } else {
@@ -57,5 +59,3 @@ public class savetheforestP {
         }
     }
 }
-
-
