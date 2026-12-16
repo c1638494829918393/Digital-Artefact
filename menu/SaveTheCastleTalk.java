@@ -1,11 +1,15 @@
+package menu;
+
 import java.util.Scanner;
+import logic.Enemy;
+import player.UserPlayer;
 
-public class savetheCastleP {
+public class SaveTheCastleTalk {
 
-    public static void start(userPlayer player, Scanner input) {
+    public static void start(UserPlayer player, Scanner input) {
         System.out.println("You have chosen to talk to the wolves...");
 
-        enemy castleEnemy = new enemy(60, 15, 5);
+        Enemy castleEnemy = new Enemy(60, 15, 5);
         // negotiation or fight
         System.out.println("What do you say?");
         System.out.println("1. Explain in great detail ");
@@ -32,11 +36,11 @@ public class savetheCastleP {
                 } else {
                     System.out.println(
                             "Your cowardly words enrage the fighter wolves, they decide to finish off the work they started.");
-                    savetheCastle.fight(player, input, castleEnemy);
+                    SaveTheCastle.fight(player, input, castleEnemy);
                 }
             }
         } else {
-            savetheCastle.fight(player, input, castleEnemy);
+            SaveTheCastle.fight(player, input, castleEnemy);
         }
     }
 
@@ -53,7 +57,7 @@ public class savetheCastleP {
     }
 
     // rewards for talking
-    public static void negotiationWon(userPlayer player, Scanner input) {
+    public static void negotiationWon(UserPlayer player, Scanner input) {
         player.changeIntelligence(10);
         player.earnPoints(10);
         player.setQuestProgress(4);

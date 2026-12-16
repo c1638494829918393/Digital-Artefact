@@ -1,11 +1,16 @@
+package menu;
+
 import java.util.Scanner;
+import logic.Enemy;
+import logic.Fight;
+import player.UserPlayer;
 
-public class savetheCastle {
+public class SaveTheCastle {
 
-    public static void start(userPlayer player, Scanner input) {
+    public static void start(UserPlayer player, Scanner input) {
         // create a enemy 
         String playerChoice;
-        enemy enemy = new enemy(60, 15, 5);
+        Enemy enemy = new Enemy(60, 15, 5);
 
         // player gets to castle to warn lord
         System.out.println(
@@ -19,7 +24,7 @@ public class savetheCastle {
         playerChoice = input.nextLine().trim();
         switch (playerChoice) {
             case "1":
-                savetheCastleP.start(player, input);
+                SaveTheCastleTalk.start(player, input);
                 break;
             case "2":
                 fight(player, input, enemy);
@@ -31,9 +36,9 @@ public class savetheCastle {
     }
 
     // method to handle the fight sequence
-    static void fight(userPlayer player, Scanner input, enemy enemy) {
+    static void fight(UserPlayer player, Scanner input, Enemy enemy) {
         System.out.println("starting fight...");
-        fight.start(player, enemy, input);
+        Fight.start(player, enemy, input);
         if (enemy.getEnemyHealth() <= 0) {
             player.changeStrength(10);
             player.earnPoints(10);

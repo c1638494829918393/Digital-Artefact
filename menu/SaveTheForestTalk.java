@@ -1,11 +1,15 @@
+package menu;
+
 import java.util.Scanner;
+import logic.Enemy;
+import player.UserPlayer;
 
-public class savetheforestP {
+public class SaveTheForestTalk {
 
-    public static void start(userPlayer player, Scanner input) {
+    public static void start(UserPlayer player, Scanner input) {
         System.out.println("You have chosen to talk to the wolves...");
 
-        enemy forestEnemy = new enemy(50, 10, 5);
+        Enemy forestEnemy = new Enemy(50, 10, 5);
 //start negotiation or fight
         System.out.println("What do you say?");
         System.out.println("1. Don't you live in the forest? You will just end up burning your home down");
@@ -30,11 +34,11 @@ public class savetheforestP {
                     negotiationWon(player, input);
                 } else {
                     System.out.println("The wolves look at you in confusion, then laugh and pick up their weapons.");
-                    saveTheForest.fight(player, input, forestEnemy);
+                    SaveTheForest.fight(player, input, forestEnemy);
                 }
             }
         } else {
-            saveTheForest.fight(player, input, forestEnemy);
+            SaveTheForest.fight(player, input, forestEnemy);
         }
     }
 
@@ -51,7 +55,7 @@ public class savetheforestP {
     }
 
     // add points for both negotiation 
-    public static void negotiationWon(userPlayer player, Scanner input) {
+    public static void negotiationWon(UserPlayer player, Scanner input) {
         player.changeIntelligence(10);
         player.earnPoints(10);
         player.setQuestProgress(3);

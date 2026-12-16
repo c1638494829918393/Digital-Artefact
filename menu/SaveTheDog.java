@@ -1,8 +1,11 @@
+package menu;
+
 import java.util.Scanner;
+import player.UserPlayer;
 
-public class saveTheDog {
+public class SaveTheDog {
 
-    public static void start(userPlayer player, Scanner input) {
+    public static void start(UserPlayer player, Scanner input) {
             
 
             System.out.println("You are walking down a dark forest, its a dry January and you can smell smoke in the distance,\n" 
@@ -29,7 +32,7 @@ public class saveTheDog {
                 if (questCompleted) {
                 player.earnPoints(10);
                 player.setQuestProgress(2);
-                saveTheForest.start(player, input);
+                SaveTheForest.start(player, input);
             } else {
                 System.out.println("Please answer yes or no to continue.");
             }

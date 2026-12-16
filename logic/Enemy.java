@@ -1,4 +1,6 @@
-public class enemy {
+package logic;
+
+public class Enemy {
 
 //Variables for enemy stats
     private int enemyHealth;
@@ -6,7 +8,7 @@ public class enemy {
     private int enemyDefence;
 
     // constructor to initialize enemy stats
-    public enemy(int enemyHealth, int enemyStrength, int enemyDefence) {
+    public Enemy(int enemyHealth, int enemyStrength, int enemyDefence) {
         this.enemyHealth = enemyHealth;
         this.enemyStrength = enemyStrength;
         this.enemyDefence = enemyDefence;

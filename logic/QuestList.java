@@ -1,4 +1,6 @@
-public class questList {
+package logic;
+
+public class QuestList {
 
   //array for quest list, hidden quest is shown as ??? until the castle is saved
     static String[] questNames = {"save the pup", "save the forest", "save the castle", "the dragon emperor"};

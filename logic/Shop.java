@@ -1,12 +1,15 @@
-import java.util.Scanner;
+package logic;
 
-public class shop {
+import java.util.Scanner;
+import player.UserPlayer;
+
+public class Shop {
 
     //items sold in the shop and prices
     static String[] itemNames = {"cake", "health potion (+25 health)"};
     static int[] itemPrices = {20, 10};
 
-    public static void open(userPlayer player, Scanner input) {
+    public static void open(UserPlayer player, Scanner input) {
         String choice = "";
 
         // while loop to keep shop open

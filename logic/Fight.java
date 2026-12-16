@@ -1,10 +1,12 @@
+package logic;
+
 import java.util.Scanner;
+import player.UserPlayer;
 
-
-public class fight{
+public class Fight {
 
     //passes player object in so damage taken stays after fights
-    public static void start(userPlayer player, enemy enemy, Scanner input) {
+    public static void start(UserPlayer player, Enemy enemy, Scanner input) {
         while (player.getHealth() > 0 && enemy.getEnemyHealth() > 0) {
             System.out.println(player.getPlayerName() + "'s Health: " + player.getHealth());
             System.out.println("Enemy's Health: " + enemy.getEnemyHealth());

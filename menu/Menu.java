@@ -1,11 +1,16 @@
-import java.util.Scanner;
+package menu;
 
-public class menu {
+import java.util.Scanner;
+import logic.QuestList;
+import logic.Shop;
+import player.UserPlayer;
+
+public class Menu {
 
     public static void main(String[] args) {
         // variables for the player
         Scanner input = new Scanner(System.in);
-        userPlayer player = new userPlayer();
+        UserPlayer player = new UserPlayer();
 
         // variables for quest management
         String playerName;
@@ -44,10 +49,10 @@ public class menu {
                     continueQuest(player, input);
                     break;
                 case 2:
-                    questList.printQuests(player.getQuestProgress());
+                    QuestList.printQuests(player.getQuestProgress());
                     break;
                 case 3:
-                    shop.open(player, input);
+                    Shop.open(player, input);
                     break;
                 case 0:
                     System.out.println("Leaving the game");
@@ -73,24 +78,21 @@ public class menu {
 
     // menu options link to methods
     // continues players progress
-    static void continueQuest(userPlayer player, Scanner input) {
+    static void continueQuest(UserPlayer player, Scanner input) {
         switch (player.getQuestProgress()) {
             case 1:
-                saveTheDog.start(player, input);
+                SaveTheDog.start(player, input);
                 break;
             case 2:
-                saveTheForest.start(player, input);
+                SaveTheForest.start(player, input);
                 break;
             case 3:
-                savetheCastle.start(player, input);
+                SaveTheCastle.start(player, input);
                 break;
             default:
                 System.out.println("You have finished every quest for now, check back soon...");
         }
     }
 
-    static void shop() {
-        System.out.println("Going to the shop");
-    }
 
 }

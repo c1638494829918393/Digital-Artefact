@@ -1,4 +1,6 @@
-public class userPlayer {
+package player;
+
+public class UserPlayer {
 
     private int intelligence = 0;
     private int strength = 0;

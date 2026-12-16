@@ -1,11 +1,16 @@
+package menu;
+
 import java.util.Scanner;
+import logic.Enemy;
+import logic.Fight;
+import player.UserPlayer;
 
-public class saveTheForest {
+public class SaveTheForest {
 
-    public static void start(userPlayer player, Scanner input) {
+    public static void start(UserPlayer player, Scanner input) {
         // create an enemy instance for the fight
         String playerChoice;
-        enemy enemy = new enemy(50, 10, 5);
+        Enemy enemy = new Enemy(50, 10, 5);
 
         // display the quest narrative
         System.out.println(
@@ -23,7 +28,7 @@ public class saveTheForest {
         playerChoice = input.nextLine().trim();
         switch (playerChoice) {
             case "1":
-                savetheforestP.start(player, input);
+                SaveTheForestTalk.start(player, input);
                 break;
             case "2":
                 fight(player, input, enemy);
@@ -35,9 +40,9 @@ public class saveTheForest {
     }
 
     // method to handle the fight sequence
-    static void fight(userPlayer player, Scanner input, enemy enemy) {
+    static void fight(UserPlayer player, Scanner input, Enemy enemy) {
         System.out.println("starting fight...");
-        fight.start(player, enemy, input);
+        Fight.start(player, enemy, input);
         if (enemy.getEnemyHealth() <= 0) {
             player.changeStrength(10);
             player.earnPoints(10);
