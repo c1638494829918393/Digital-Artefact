@@ -1,16 +1,14 @@
 package logic;
 
+// prints the list of quests so the player can see what is done, what is next and what is still locked
 public class QuestList {
 
-  //array for quest list, hidden quest is shown as ??? until the castle is saved
-    static String[] questNames = {"save the pup", "save the forest", "save the castle", "the dragon emperor"};
-
-    // prints every quest as done, current or locked, based on which quest the player is on
-    public static void printQuests(int progress) {
+    // prints every quest as done, current or locked, the last quest stays secret (???) until the castle is saved
+    public static void printQuests(Quest[] quests, int progress) {
         System.out.println("--- quests ---");
-        for (int i = 0; i < questNames.length; i++) {
-            int questNumber = i + 1;
-// determine the status of the quest based on the player's progress
+        for (int i = 0; i < quests.length; i++) {
+            int questNumber = quests[i].getQuestNumber();
+
             String status;
             if (questNumber < progress) {
                 status = "done";
@@ -19,16 +17,13 @@ public class QuestList {
             } else {
                 status = "locked";
             }
-// keep the secret quest a secret until the castle is saved
-            String name = questNames[i];
-            // keep the secret quest a secret until the castle is saved
-            if (i == questNames.length - 1 && progress < questNames.length) {
+
+            String name = quests[i].getName();
+            if (i == quests.length - 1 && progress < quests.length) {
                 name = "???";
             }
-// print the quest number, name, and status
+
             System.out.println(questNumber + ". " + name + " [" + status + "]");
         }
     }
 }
-    
-

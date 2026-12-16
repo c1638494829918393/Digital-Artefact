@@ -2,8 +2,13 @@ package logic;
 
 public class Typewriter {
 
-    // milliseconds to wait between each letter, set to 0 to turn the effect off
-    public static int delay = 15;
+    // milliseconds to wait between each letter
+    private static int delay = 15;
+
+    // 0 turns the typing effect off
+    public static void setDelay(int milliseconds) {
+        delay = milliseconds;
+    }
 
     // prints the story one letter at a time so it feels like it is being told to the player
     public static void type(String text) {

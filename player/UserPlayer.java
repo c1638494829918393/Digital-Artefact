@@ -10,7 +10,6 @@ public class UserPlayer {
     private int questProgress = 1; // which quest the player is on, 1 = save the pup
     private boolean gameCompleted = false; // set to true when the dragon is beaten
     private boolean hasCake = false; // boolean to check if player has bought from shop
-    // constructor
 
     public void setPlayerName(String name) {
         playerName = name;

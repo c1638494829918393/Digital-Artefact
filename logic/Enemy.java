@@ -2,7 +2,7 @@ package logic;
 
 public class Enemy {
 
-//Variables for enemy stats
+    // variables for enemy stats
     private int enemyHealth;
     private int enemyStrength;
     private int enemyDefence;
@@ -12,8 +12,8 @@ public class Enemy {
         this.enemyHealth = enemyHealth;
         this.enemyStrength = enemyStrength;
         this.enemyDefence = enemyDefence;
-
     }
+
     // getters for enemy stats
     public int getEnemyHealth() {
         return enemyHealth;
@@ -22,13 +22,13 @@ public class Enemy {
     public int getEnemyStrength() {
         return enemyStrength;
     }
+
     public int getEnemyDefence() {
         return enemyDefence;
     }
-    
-// method to reduce enemy health when taking damage
+
+    // method to reduce enemy health when taking damage
     public void takeDamage(int damage) {
         enemyHealth = Math.max(0, enemyHealth - damage);
     }
-
 }

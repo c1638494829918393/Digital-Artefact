@@ -1,12 +1,14 @@
 package menu;
 
 import java.util.Scanner;
-import logic.Typewriter;
 import logic.Enemy;
 import logic.Fight;
+import logic.Quest;
+import logic.Typewriter;
 import player.UserPlayer;
 
-public class DragonFight {
+// secret quest 4: the Dragon Emperor, beaten with a joke (30 intelligence), a fight (30 strength) or the cake
+public class DragonFight extends Quest {
 
     // jokes the player can tell the dragon, one is picked at random
     static String[] jokes = {
@@ -15,7 +17,12 @@ public class DragonFight {
             "Why don't dragons ever pay for dinner? They always bring their own flame-grill."
     };
 
-    public static void start(UserPlayer player, Scanner input) {
+    public DragonFight() {
+        super("the dragon emperor", 4);
+    }
+
+    @Override
+    public void start(UserPlayer player, Scanner input) {
         Typewriter.type("The lord orders the guard to ring the bell\n"
                 + "... panic spreads across the city as everyone rushes to a safe place\n"
                 + "the lord, thankful of your attempts to save his city, has asked you to stay at the castle and help guard him, you accepted\n"
@@ -63,7 +70,7 @@ public class DragonFight {
         }
     }
 
-    static void tellJoke(UserPlayer player) {
+    private void tellJoke(UserPlayer player) {
         int pick = (int) (Math.random() * jokes.length);
         Typewriter.type("You clear your throat... '" + jokes[pick] + "'");
         Typewriter.type(
@@ -71,16 +78,18 @@ public class DragonFight {
         dragonBeaten(player);
     }
 
-    static void fightDragon(UserPlayer player, Scanner input) {
-        Enemy dragon = new Enemy(180, 25, 10);
+    private void fightDragon(UserPlayer player, Scanner input) {
         System.out.println("You are brave but the blood of your enemies fuels you...");
+        Enemy dragon = new Enemy(180, 25, 10);
+        System.out.println("starting fight...");
         Fight.start(player, dragon, input);
+
         if (dragon.getEnemyHealth() <= 0) {
             dragonBeaten(player);
         }
     }
 
-    static void giveCake(UserPlayer player) {
+    private void giveCake(UserPlayer player) {
         player.setHasCake(false);
         Typewriter.type(
                 "You pull out the cake, with the intention to eat it yourself. This distracts the dragon and he looks at you enviously");
@@ -94,9 +103,8 @@ public class DragonFight {
     }
 
     // every way of beating the dragon ends here
-    static void dragonBeaten(UserPlayer player) {
-        player.earnPoints(50);
-        player.setQuestProgress(5);
+    private void dragonBeaten(UserPlayer player) {
+        complete(player, 0, 0, 50);
         player.setGameCompleted(true);
         Typewriter.type("*** you win! For now... ***");
     }

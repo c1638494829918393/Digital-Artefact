@@ -19,7 +19,7 @@ public class DragonFightTest {
 
     @BeforeEach
     void setUp() {
-        Typewriter.delay = 0; // no typing effect so the tests run fast
+        Typewriter.setDelay(0); // no typing effect so the tests run fast
         player = new UserPlayer();
         player.setQuestProgress(4);
     }
@@ -27,7 +27,7 @@ public class DragonFightTest {
     @Test
     void jokeWinsWith30Intelligence() {
         player.changeIntelligence(30);
-        DragonFight.start(player, new Scanner("1\n"));
+        new DragonFight().start(player, new Scanner("1\n"));
         assertTrue(player.getGameCompleted());
         assertEquals(50, player.getPoints());
         assertEquals(5, player.getQuestProgress());
@@ -36,7 +36,7 @@ public class DragonFightTest {
     @Test
     void cakeWinsAndIsUsedUp() {
         player.setHasCake(true);
-        DragonFight.start(player, new Scanner("3\n"));
+        new DragonFight().start(player, new Scanner("3\n"));
         assertTrue(player.getGameCompleted());
         assertFalse(player.getHasCake());
     }
@@ -45,13 +45,13 @@ public class DragonFightTest {
     void lockedOptionAsksAgain() {
         // 1 and 2 are locked with no stats, so only the cake (3) works
         player.setHasCake(true);
-        DragonFight.start(player, new Scanner("1\n2\n3\n"));
+        new DragonFight().start(player, new Scanner("1\n2\n3\n"));
         assertTrue(player.getGameCompleted());
     }
 
     @Test
     void noUsableOptionIsGameOver() {
-        DragonFight.start(player, new Scanner(""));
+        new DragonFight().start(player, new Scanner(""));
         assertEquals(0, player.getHealth());
         assertFalse(player.getGameCompleted());
     }
