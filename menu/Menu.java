@@ -12,7 +12,7 @@ import player.UserPlayer;
 public class Menu {
 
     // every quest in the order they are played, the player's quest progress picks which one runs next
-    static Quest[] quests = { new SaveTheDog(), new SaveTheForest(), new SaveTheCastle(), new DragonFight() };
+    private static final Quest[] QUESTS = { new SaveTheDog(), new SaveTheForest(), new SaveTheCastle(), new DragonFight() };
 
     public static void main(String[] args) {
         Scanner input = new Scanner(System.in);
@@ -50,7 +50,7 @@ public class Menu {
                     continueQuest(player, input);
                     break;
                 case 2:
-                    QuestList.printQuests(quests, player.getQuestProgress());
+                    QuestList.printQuests(QUESTS, player.getQuestProgress());
                     break;
                 case 3:
                     Shop.open(player, input);
@@ -74,8 +74,13 @@ public class Menu {
     static void continueQuest(UserPlayer player, Scanner input) {
         int progress = player.getQuestProgress();
 
-        if (progress <= quests.length) {
-            quests[progress - 1].start(player, input);
+        if (progress <= QUESTS.length) {
+            QUESTS[progress - 1].start(player, input);
+
+            // the pup quest leads straight into the forest without going back to the menu
+            if (progress == 1) {
+                QUESTS[1].start(player, input);
+            }
         } else {
             Typewriter.type("You have finished every quest for now, check back soon...");
         }

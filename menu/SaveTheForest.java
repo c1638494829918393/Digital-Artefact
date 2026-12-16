@@ -2,7 +2,6 @@ package menu;
 
 import java.util.Scanner;
 import logic.Enemy;
-import logic.Fight;
 import logic.InputHelper;
 import logic.Quest;
 import logic.Typewriter;
@@ -48,7 +47,7 @@ public class SaveTheForest extends Quest {
             fightWolves(player, input);
         } else if (player.getIntelligence() >= 10) {
             Typewriter.type("You explain in extreme, long detail the risks and morals of the forest, eventually you bore the wolves enough they just give up and decide its not worth it");
-            negotiationWon(player);
+            forestSaved(player, 10, 0);
         } else {
             System.out.println("Choose:");
             System.out.println("1. uh.. please dont?");
@@ -57,7 +56,7 @@ public class SaveTheForest extends Quest {
             if (InputHelper.getChoice(input).equals("2")) {
                 Typewriter.type("The wolves realize the fire could destroy their home.");
                 Typewriter.type("You successfully negotiate with the wolves, and they agree not to start the fire.");
-                negotiationWon(player);
+                forestSaved(player, 10, 0);
             } else {
                 Typewriter.type("The wolves look at you in confusion, then laugh and pick up their weapons.");
                 fightWolves(player, input);
@@ -65,21 +64,15 @@ public class SaveTheForest extends Quest {
         }
     }
 
-    // talking the wolves down rewards intelligence
-    private void negotiationWon(UserPlayer player) {
-        complete(player, 10, 0, 10);
+    // talking gives intelligence, fighting gives strength
+    private void forestSaved(UserPlayer player, int intelligence, int strength) {
+        complete(player, intelligence, strength, 10);
         Typewriter.type("You leave the forest and see a small stall selling wares");
     }
 
-    // beating the wolves in a fight rewards strength
     private void fightWolves(UserPlayer player, Scanner input) {
-        Enemy wolves = new Enemy(50, 10, 5);
-        System.out.println("starting fight...");
-        Fight.start(player, wolves, input);
-
-        if (wolves.getEnemyHealth() <= 0) {
-            complete(player, 0, 10, 10);
-            Typewriter.type("You leave the forest and see a small stall selling wares");
+        if (fight(player, input, new Enemy(50, 10, 5))) {
+            forestSaved(player, 0, 10);
         }
     }
 }

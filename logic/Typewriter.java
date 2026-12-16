@@ -1,5 +1,6 @@
 package logic;
 
+// prints story text slowly to make the game feel more immersive
 public class Typewriter {
 
     // milliseconds to wait between each letter

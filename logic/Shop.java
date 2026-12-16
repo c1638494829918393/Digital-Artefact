@@ -3,11 +3,12 @@ package logic;
 import java.util.Scanner;
 import player.UserPlayer;
 
+// lets the player spend reward points on items that help with the dragon
 public class Shop {
 
-    //items sold in the shop and prices
-    static String[] itemNames = {"cake", "health potion (+25 health)"};
-    static int[] itemPrices = {20, 10};
+    // items sold in the shop and prices
+    private static final String[] ITEM_NAMES = {"cake", "health potion (+25 health)"};
+    private static final int[] ITEM_PRICES = {20, 10};
 
     public static void open(UserPlayer player, Scanner input) {
         String choice = "";
@@ -17,8 +18,8 @@ public class Shop {
             System.out.println("**************************************");
             System.out.println(" *--- shop ---* ");
             System.out.println("You have " + player.getPoints() + " points and " + player.getHealth() + " health");
-            for (int i = 0; i < itemNames.length; i++) {
-                System.out.println((i + 1) + ". " + itemNames[i] + " - " + itemPrices[i] + " points");
+            for (int i = 0; i < ITEM_NAMES.length; i++) {
+                System.out.println((i + 1) + ". " + ITEM_NAMES[i] + " - " + ITEM_PRICES[i] + " points");
             }
             System.out.println("0. leave the shop");
             System.out.println("**************************************");
@@ -28,24 +29,23 @@ public class Shop {
             if (choice.equals("1")) {
                 if (player.getHasCake()) {
                     System.out.println("You already have a cake, the shopkeeper won't sell you another");
-                } else if (player.getPoints() < itemPrices[0]) {
+                } else if (player.getPoints() < ITEM_PRICES[0]) {
                     System.out.println("You can't afford the cake");
                 } else {
-                    player.changePoints(-itemPrices[0]);
+                    player.changePoints(-ITEM_PRICES[0]);
                     player.setHasCake(true);
                     System.out.println("You bought a cake, it smells amazing... maybe someone important would like it");
                 }
             } else if (choice.equals("2")) {
-                if (player.getPoints() < itemPrices[1]) {
+                if (player.getPoints() < ITEM_PRICES[1]) {
                     System.out.println("You can't afford the health potion");
                 } else if (player.getHealth() >= 100) {
                     System.out.println("You are already at full health");
                 } else {
-                    player.changePoints(-itemPrices[1]);
+                    player.changePoints(-ITEM_PRICES[1]);
                     player.changeHealth(25);
                     System.out.println("You drink the potion, health is now " + player.getHealth());
                 }
-                //shop exit and input validation
             } else if (choice.equals("0")) {
                 System.out.println("You leave the shop");
             } else {

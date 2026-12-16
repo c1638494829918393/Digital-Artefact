@@ -1,5 +1,6 @@
 package player;
 
+// keeps all the player's stats in one object so they carry over between quests
 public class UserPlayer {
 
     private int intelligence = 0;
@@ -51,13 +52,18 @@ public class UserPlayer {
         hasCake = cake;
     }
 
+    // keeps a stat between 0 and 100
+    private int limit(int value) {
+        return Math.max(0, Math.min(100, value));
+    }
+
     // methods to change player stats
     public void changeIntelligence(int amount) {
-        intelligence = Math.max(0, Math.min(100, intelligence + amount));
+        intelligence = limit(intelligence + amount);
     }
 
     public void changeHealth(int amount) {
-        health = Math.max(0, Math.min(100, health + amount));
+        health = limit(health + amount);
     }
 
     public void changePoints(int amount) {
@@ -71,7 +77,7 @@ public class UserPlayer {
     }
 
     public void changeStrength(int amount) {
-        strength = Math.max(0, Math.min(100, strength + amount));
+        strength = limit(strength + amount);
     }
 
     public boolean getGameCompleted() {
@@ -81,5 +87,4 @@ public class UserPlayer {
     public void setGameCompleted(boolean completed) {
         gameCompleted = completed;
     }
-
 }

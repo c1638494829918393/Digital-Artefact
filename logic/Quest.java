@@ -32,4 +32,11 @@ public abstract class Quest {
         player.earnPoints(points);
         player.setQuestProgress(questNumber + 1);
     }
+
+    // runs a fight and returns true if the player won
+    protected boolean fight(UserPlayer player, Scanner input, Enemy enemy) {
+        System.out.println("starting fight...");
+        Fight.start(player, enemy, input);
+        return enemy.getEnemyHealth() <= 0;
+    }
 }

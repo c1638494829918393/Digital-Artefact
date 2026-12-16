@@ -35,8 +35,5 @@ public class SaveTheDog extends Quest {
             Typewriter.type("you hear shuffling, you turn around and the wolf has managed to let itself out, it will remember your cruelty, and that makes you feel stronger");
             complete(player, 0, 10, 10);
         }
-
-        // the story carries straight on into the forest
-        new SaveTheForest().start(player, input);
     }
 }

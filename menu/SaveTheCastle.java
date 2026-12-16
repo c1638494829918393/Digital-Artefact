@@ -2,7 +2,6 @@ package menu;
 
 import java.util.Scanner;
 import logic.Enemy;
-import logic.Fight;
 import logic.InputHelper;
 import logic.Quest;
 import logic.Typewriter;
@@ -44,7 +43,7 @@ public class SaveTheCastle extends Quest {
             fightWolves(player, input);
         } else if (player.getIntelligence() >= 20) {
             Typewriter.type("The wolves listen to you blabber on about the morals and ethics of town raiding, eventually they forget why they are here and run off  ");
-            negotiationWon(player);
+            castleSaved(player, 10, 0);
         } else {
             System.out.println("Choose:");
             System.out.println("1. uh.. please stop?");
@@ -54,7 +53,7 @@ public class SaveTheCastle extends Quest {
                 Typewriter.type("the wolves stare back at you in what was at first disbelief.");
                 Typewriter.type(
                         "They realise the forest should be on fire by now, and that they have truly been left behind");
-                negotiationWon(player);
+                castleSaved(player, 10, 0);
             } else {
                 Typewriter.type(
                         "Your cowardly words enrage the fighter wolves, they decide to finish off the work they started.");
@@ -63,22 +62,20 @@ public class SaveTheCastle extends Quest {
         }
     }
 
-    // talking the wolves down rewards intelligence
-    private void negotiationWon(UserPlayer player) {
-        complete(player, 10, 0, 10);
-        Typewriter.type(
-                "The lord has been alerted to the incoming attack, and has asked for reinforcements from the capital");
+    // talking gives intelligence, fighting gives strength
+    private void castleSaved(UserPlayer player, int intelligence, int strength) {
+        complete(player, intelligence, strength, 10);
+        if (intelligence > 0) {
+            Typewriter.type(
+                    "The lord has been alerted to the incoming attack, and has asked for reinforcements from the capital");
+        } else {
+            Typewriter.type("With the wolves defeated, you alert the lord about the attack.");
+        }
     }
 
-    // beating the wolves in a fight rewards strength
     private void fightWolves(UserPlayer player, Scanner input) {
-        Enemy wolves = new Enemy(60, 15, 5);
-        System.out.println("starting fight...");
-        Fight.start(player, wolves, input);
-
-        if (wolves.getEnemyHealth() <= 0) {
-            complete(player, 0, 10, 10);
-            Typewriter.type("With the wolves defeated, you alert the lord about the attack.");
+        if (fight(player, input, new Enemy(60, 15, 5))) {
+            castleSaved(player, 0, 10);
         }
     }
 }

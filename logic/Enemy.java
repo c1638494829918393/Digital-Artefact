@@ -1,5 +1,6 @@
 package logic;
 
+// each enemy is its own object so every fight can have different stats
 public class Enemy {
 
     // variables for enemy stats

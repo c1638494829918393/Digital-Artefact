@@ -2,7 +2,6 @@ package menu;
 
 import java.util.Scanner;
 import logic.Enemy;
-import logic.Fight;
 import logic.Quest;
 import logic.Typewriter;
 import player.UserPlayer;
@@ -11,7 +10,7 @@ import player.UserPlayer;
 public class DragonFight extends Quest {
 
     // jokes the player can tell the dragon, one is picked at random
-    static String[] jokes = {
+    private static final String[] JOKES = {
             "Why did the knight run away from the dragon? He was feeling a bit too toasty.",
             "What do you call a dragon with no wings? A really big lizard with anger issues.",
             "Why don't dragons ever pay for dinner? They always bring their own flame-grill."
@@ -71,8 +70,8 @@ public class DragonFight extends Quest {
     }
 
     private void tellJoke(UserPlayer player) {
-        int pick = (int) (Math.random() * jokes.length);
-        Typewriter.type("You clear your throat... '" + jokes[pick] + "'");
+        int pick = (int) (Math.random() * JOKES.length);
+        Typewriter.type("You clear your throat... '" + JOKES[pick] + "'");
         Typewriter.type(
                 "The Dragon looks at you confused, then the joke hits, He laughs so hard he decides to leave you alone and fly away. Forgetting his plot to take over the city");
         dragonBeaten(player);
@@ -80,11 +79,7 @@ public class DragonFight extends Quest {
 
     private void fightDragon(UserPlayer player, Scanner input) {
         System.out.println("You are brave but the blood of your enemies fuels you...");
-        Enemy dragon = new Enemy(180, 25, 10);
-        System.out.println("starting fight...");
-        Fight.start(player, dragon, input);
-
-        if (dragon.getEnemyHealth() <= 0) {
+        if (fight(player, input, new Enemy(180, 25, 10))) {
             dragonBeaten(player);
         }
     }
