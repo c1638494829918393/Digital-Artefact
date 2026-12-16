@@ -16,13 +16,13 @@ public class savetheCastle {
         System.out.println("1. Hey you have to stop this right now");
         System.out.println("2. Join the fight ");
 
-         playerChoice = input.nextLine().trim();
+        playerChoice = input.nextLine().trim();
         switch (playerChoice) {
             case "1":
                 savetheCastleP.start(player, input);
                 break;
             case "2":
-                fight(player, input, player.getHealth(), player.getIntelligence(), player.getStrength(), enemy);
+                fight(player, input, enemy);
                 break;
             default:
                 System.out.println("Please choose 1 or 2.");
@@ -31,19 +31,14 @@ public class savetheCastle {
     }
 
     // method to handle the fight sequence
-    static void fight(userPlayer player, Scanner input, int playerHealth, int intelligence,
-            int strength, enemy enemy) {
+    static void fight(userPlayer player, Scanner input, enemy enemy) {
         System.out.println("starting fight...");
         fight.start(player, enemy, input);
         if (enemy.getEnemyHealth() <= 0) {
             player.changeStrength(10);
             player.earnPoints(10);
             player.setQuestProgress(4);
-            System.out.println("With the wolves defeated, you alert the lord about the attack.");       
-          }
+            System.out.println("With the wolves defeated, you alert the lord about the attack.");
+        }
     }
-
-
-
-
 }

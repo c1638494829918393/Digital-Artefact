@@ -1,16 +1,6 @@
 import java.util.Scanner;
-//import java.util.Random;
-//import java.util.ArrayList;
 
 public class menu {
-
-    // inventory variables
-    // ArrayList<String> Armour
-    // array list - basic armour kit (wood sword, wood armour, copper sword)
-
-    static int secretQuest = 60;
-    static int currentQuest = 1;
-    static int questTotal = 4;
 
     public static void main(String[] args) {
         // variables for the player
@@ -19,10 +9,6 @@ public class menu {
 
         // variables for quest management
         String playerName;
-        // static int luck = (int) (Math.random() * 51);
-        // static int points = 0;
-        // static int Health = 100;
-
         int menuChoice;
         boolean menuisrunning = true;
 

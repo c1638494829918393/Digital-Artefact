@@ -26,7 +26,7 @@ public class saveTheForest {
                 savetheforestP.start(player, input);
                 break;
             case "2":
-                fight(player, input, player.getHealth(), player.getIntelligence(), player.getStrength(), enemy);
+                fight(player, input, enemy);
                 break;
             default:
                 System.out.println("Please choose 1 or 2.");
@@ -35,20 +35,15 @@ public class saveTheForest {
     }
 
     // method to handle the fight sequence
-    static void fight(userPlayer player, Scanner input, int playerHealth, int intelligence,
-            int strength, enemy enemy) {
+    static void fight(userPlayer player, Scanner input, enemy enemy) {
         System.out.println("starting fight...");
         fight.start(player, enemy, input);
         if (enemy.getEnemyHealth() <= 0) {
             player.changeStrength(10);
             player.earnPoints(10);
             player.setQuestProgress(3);
-             System.out.println("You leave the forest and see a small stall selling wares");
+            System.out.println("You leave the forest and see a small stall selling wares");
         }
-    }
-
-    static void savetheforestP(userPlayer player, Scanner input) {
-        savetheforestP.start(player, input);
     }
 
 }

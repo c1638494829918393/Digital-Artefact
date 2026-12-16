@@ -30,13 +30,11 @@ public class savetheforestP {
                     negotiationWon(player, input);
                 } else {
                     System.out.println("The wolves look at you in confusion, then laugh and pick up their weapons.");
-                    saveTheForest.fight(player, input, player.getHealth(),
-                            player.getIntelligence(), player.getStrength(), forestEnemy);
+                    saveTheForest.fight(player, input, forestEnemy);
                 }
             }
         } else {
-            saveTheForest.fight(player, input, player.getHealth(),
-                    player.getIntelligence(), player.getStrength(), forestEnemy);
+            saveTheForest.fight(player, input, forestEnemy);
         }
     }
 

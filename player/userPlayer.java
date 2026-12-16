@@ -1,10 +1,5 @@
 public class userPlayer {
 
-    //declare player name
-    //player health
-    //player inventory?
-    //player luck calculator
-    //player points
     private int intelligence = 0;
     private int strength = 0;
     private int points = 0;

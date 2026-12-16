@@ -32,13 +32,11 @@ public class savetheCastleP {
                 } else {
                     System.out.println(
                             "Your cowardly words enrage the fighter wolves, they decide to finish off the work they started.");
-                    savetheCastle.fight(player, input, player.getHealth(),
-                            player.getIntelligence(), player.getStrength(), castleEnemy);
+                    savetheCastle.fight(player, input, castleEnemy);
                 }
             }
         } else {
-            savetheCastle.fight(player, input, player.getHealth(),
-                    player.getIntelligence(), player.getStrength(), castleEnemy);
+            savetheCastle.fight(player, input, castleEnemy);
         }
     }
 
