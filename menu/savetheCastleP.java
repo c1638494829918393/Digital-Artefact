@@ -5,7 +5,7 @@ public class savetheCastleP {
     public static void start(userPlayer player, Scanner input) {
         System.out.println("You have chosen to talk to the wolves...");
 
-        enemy forestEnemy = new enemy(60, 15, 5);
+        enemy castleEnemy = new enemy(60, 15, 5);
         // negotiation or fight
         System.out.println("What do you say?");
         System.out.println("1. Explain in great detail ");
@@ -33,12 +33,12 @@ public class savetheCastleP {
                     System.out.println(
                             "Your cowardly words enrage the fighter wolves, they decide to finish off the work they started.");
                     savetheCastle.fight(player, input, player.getHealth(),
-                            player.getIntelligence(), player.getStrength(), forestEnemy);
+                            player.getIntelligence(), player.getStrength(), castleEnemy);
                 }
             }
         } else {
             savetheCastle.fight(player, input, player.getHealth(),
-                    player.getIntelligence(), player.getStrength(), forestEnemy);
+                    player.getIntelligence(), player.getStrength(), castleEnemy);
         }
     }
 
@@ -54,7 +54,7 @@ public class savetheCastleP {
         return choice;
     }
 
-    // rewards for fight
+    // rewards for talking
     public static void negotiationWon(userPlayer player, Scanner input) {
         player.changeIntelligence(10);
         player.earnPoints(10);

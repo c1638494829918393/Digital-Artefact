@@ -34,7 +34,7 @@ public class savetheCastle {
     static void fight(userPlayer player, Scanner input, int playerHealth, int intelligence,
             int strength, enemy enemy) {
         System.out.println("starting fight...");
-        fight.start(player.getPlayerName(), playerHealth, enemy, intelligence, strength, input);
+        fight.start(player, enemy, input);
         if (enemy.getEnemyHealth() <= 0) {
             player.changeStrength(10);
             player.earnPoints(10);

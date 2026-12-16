@@ -70,13 +70,18 @@ public class menu {
                 default:
                     System.out.println("Choose a valid option");
             }
-        } while (menuisrunning);
+        } while (menuisrunning && player.getHealth() > 0);
+
+        // the loop also stops if the player runs out of health in a fight
+        if (player.getHealth() <= 0) {
+            System.out.println("GAME OVER");
+        }
 
         // testing points varibles have updated and or changed
         //System.out.println("luck is " + luck);
-        System.out.println("points are " + player.getPoints());
-        System.out.println("Health is " + player.getHealth());
-        System.out.println("intelligence is " + player.getIntelligence());
+        //System.out.println("points are " + player.getPoints());
+        //System.out.println("Health is " + player.getHealth());
+       // System.out.println("intelligence is " + player.getIntelligence());
 
     }
 //menu options link to methods
