@@ -5,8 +5,8 @@ public class savetheCastleP {
     public static void start(userPlayer player, Scanner input) {
         System.out.println("You have chosen to talk to the wolves...");
 
-        enemy forestEnemy = new enemy(50, 10, 5);
-// negotiation or fight
+        enemy forestEnemy = new enemy(60, 15, 5);
+        // negotiation or fight
         System.out.println("What do you say?");
         System.out.println("1. Explain in great detail ");
         System.out.println("2. Your friends have already left, its just you.");
@@ -20,22 +20,24 @@ public class savetheCastleP {
             } else {
                 System.out.println("Choose:");
                 System.out.println("1. uh.. please stop?");
-                System.out.println("2. Your fri.");
+                System.out.println("2. Your friends have all left you.");
 
                 String response = getChoice(input);
 
                 if (response.equals("2")) {
-                    System.out.println("The wolves realize the fire could destroy their home.");
-                    System.out.println("You successfully negotiate with the wolves, and they agree not to start the fire.");
+                    System.out.println("the wolves stare back at you in what was at first disbelief.");
+                    System.out.println(
+                            "They realise the forest should be on fire by now, and that they have truly been left behind");
                     negotiationWon(player, input);
                 } else {
-                    System.out.println("The wolves look at you in confusion, then laugh and pick up their weapons.");
-                    saveTheForest.fight(player, input, player.getHealth(),
+                    System.out.println(
+                            "Your cowardly words enrage the fighter wolves, they decide to finish off the work they started.");
+                    savetheCastle.fight(player, input, player.getHealth(),
                             player.getIntelligence(), player.getStrength(), forestEnemy);
                 }
             }
         } else {
-            saveTheForest.fight(player, input, player.getHealth(),
+            savetheCastle.fight(player, input, player.getHealth(),
                     player.getIntelligence(), player.getStrength(), forestEnemy);
         }
     }
@@ -52,11 +54,12 @@ public class savetheCastleP {
         return choice;
     }
 
-    // add points for both negotiation and fight win
+    // rewards for fight
     public static void negotiationWon(userPlayer player, Scanner input) {
         player.changeIntelligence(10);
         player.earnPoints(10);
-        player.setQuestProgress(3);
-        savetheCastle.start(player, input);
+        player.setQuestProgress(4);
+        System.out.println(
+                "The lord has been alerted to the incoming attack, and has asked for reinforcements from the capital");
     }
 }

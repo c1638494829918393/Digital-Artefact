@@ -13,7 +13,7 @@ public class savetheCastle {
                         + "the guards must be alerted...");
         System.out.println(" you run to the steps of the castle, soldiers already engage in a standoff with the standing wolves, these ones in armour and holding wooden spears ");
 
-        System.out.println("1. Hey you have to stop this right now'");
+        System.out.println("1. Hey you have to stop this right now");
         System.out.println("2. Join the fight ");
 
          playerChoice = input.nextLine().trim();
@@ -38,14 +38,11 @@ public class savetheCastle {
         if (enemy.getEnemyHealth() <= 0) {
             player.changeStrength(10);
             player.earnPoints(10);
-            player.setQuestProgress(3);
-            savetheCastle.start(player, input);
-        }
+            player.setQuestProgress(4);
+            System.out.println("With the wolves defeated, you alert the lord about the attack.");       
+          }
     }
 
-    static void savetheforestP(userPlayer player, Scanner input) {
-        savetheforestP.start(player, input);
-    }
 
 
 

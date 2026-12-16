@@ -30,16 +30,17 @@ public class menu {
         System.out.println("Welcome to the City of Willow");
         System.out.println("What will the people know you as");
         playerName = input.nextLine();
+        player.setPlayerName(playerName);
         System.out.println(playerName + "... its time to choose...");
 
         do {
             // context menu
             System.out.println("*********************************************");
+            System.out.println("Health: " + player.getHealth() + " | Intelligence: " + player.getIntelligence() + " | Strength: " + player.getStrength());
             System.out.println("You have " + player.getPoints() + " in reward points");
-            System.out.println("press 1 to start the first quest");
+            System.out.println("press 1 to continue your quest");
             System.out.println("press 2 to list all quest options");
             System.out.println("press 3 to go the shop");
-            System.out.println("press 4 to manage inventory");
             System.out.println("press 0 to exit");
             System.out.println("*********************************************");
 
@@ -54,16 +55,13 @@ public class menu {
 // switch statement to handle menu choices
             switch (menuChoice) {
                 case 1:
-                    firstQuest(player, input);
+                continueQuest(player, input);
                     break;
                 case 2:
                     questList.printQuests(player.getQuestProgress());
                     break;
                 case 3:
                     shop();
-                    break;
-                case 4:
-                    inventory();
                     break;
                 case 0:
                     System.out.println("Leaving the game");
@@ -82,17 +80,25 @@ public class menu {
 
     }
 //menu options link to methods
-    static void firstQuest(userPlayer player, Scanner input) {
-        System.out.println("Starting first Quest...");
-        saveTheDog.start(player, input);
+       //continues players progress
+    static void continueQuest(userPlayer player, Scanner input) {
+        switch (player.getQuestProgress()) {
+            case 1:
+                saveTheDog.start(player, input);
+                break;
+            case 2:
+                saveTheForest.start(player, input);
+                break;
+            case 3:
+                savetheCastle.start(player, input);
+                break;
+            default:
+                System.out.println("You have finished every quest for now, check back soon...");
+        }
     }
 
-    
     static void shop() {
         System.out.println("Going to the shop");
     }
-
-    static void inventory() {
-        System.out.println("going to inventory management");
-    }
 }
+
