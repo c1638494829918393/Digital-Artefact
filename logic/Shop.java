@@ -14,12 +14,14 @@ public class Shop {
 
         // while loop to keep shop open
         while (!choice.equals("0")) {
-            System.out.println("--- shop ---");
+            System.out.println("**************************************");
+            System.out.println(" *--- shop ---* ");
             System.out.println("You have " + player.getPoints() + " points and " + player.getHealth() + " health");
             for (int i = 0; i < itemNames.length; i++) {
                 System.out.println((i + 1) + ". " + itemNames[i] + " - " + itemPrices[i] + " points");
             }
             System.out.println("0. leave the shop");
+            System.out.println("**************************************");
 
             choice = input.nextLine().trim();
 

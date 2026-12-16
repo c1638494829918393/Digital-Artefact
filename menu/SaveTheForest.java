@@ -1,6 +1,7 @@
 package menu;
 
 import java.util.Scanner;
+import logic.Typewriter;
 import logic.Enemy;
 import logic.Fight;
 import player.UserPlayer;
@@ -13,19 +14,19 @@ public class SaveTheForest {
         Enemy enemy = new Enemy(50, 10, 5);
 
         // display the quest narrative
-        System.out.println(
+        Typewriter.type(
                 "You walk onwards, shuffling through the thick branches, you regret not taking the main path to the Village\n"
                         + "Reaching towards the foot, you see a large group of wolves, stood on their hind legs\n"
                         + "they are stood in armour, one is scratching its head holding a gas can, another holding a torch....\n"
                         + "they notice you\n"
                         + "they are growing angsty, talking about how you have noticed their plans to start a fire in the forst\n"
                         + "you didnt even realise until they said this...");
-        System.out.println(" 'Oi...,' the leader of this pack yells out, 'whaddiya want ");
+        Typewriter.type(" 'Oi...,' the leader of this pack yells out, 'whaddiya want ");
 
         System.out.println("Press 1 for 'I want to know what you are doing'");
         System.out.println("Press 2 for 'Thinking about wolf meat' (this will start a fight...) ");
 
-        playerChoice = input.nextLine().trim();
+        playerChoice = SaveTheForestTalk.getChoice(input);
         switch (playerChoice) {
             case "1":
                 SaveTheForestTalk.start(player, input);
@@ -47,7 +48,7 @@ public class SaveTheForest {
             player.changeStrength(10);
             player.earnPoints(10);
             player.setQuestProgress(3);
-            System.out.println("You leave the forest and see a small stall selling wares");
+            Typewriter.type("You leave the forest and see a small stall selling wares");
         }
     }
 

@@ -1,6 +1,7 @@
 package menu;
 
 import java.util.Scanner;
+import logic.Typewriter;
 import logic.QuestList;
 import logic.Shop;
 import player.UserPlayer;
@@ -17,11 +18,11 @@ public class Menu {
         int menuChoice;
         boolean menuisrunning = true;
 
-        System.out.println("Welcome to the City of Willow");
-        System.out.println("What will the people know you as");
+        Typewriter.type("Welcome to the City of Willow");
+        Typewriter.type("What will the people know you as");
         playerName = input.nextLine();
         player.setPlayerName(playerName);
-        System.out.println(playerName + "... its time to choose...");
+        Typewriter.type(playerName + "... its time to choose...");
 
         do {
             // context menu
@@ -55,7 +56,7 @@ public class Menu {
                     Shop.open(player, input);
                     break;
                 case 0:
-                    System.out.println("Leaving the game");
+                    Typewriter.type("Leaving the game");
                     menuisrunning = false;
                     break;
                 default:
@@ -65,7 +66,7 @@ public class Menu {
 
         // the loop also stops if the player runs out of health in a fight
         if (player.getHealth() <= 0) {
-            System.out.println("GAME OVER");
+            Typewriter.type("GAME OVER");
         }
 
         // testing points varibles have updated and or changed
@@ -94,7 +95,7 @@ public class Menu {
                 break;
 
             default:
-                System.out.println("You have finished every quest for now, check back soon...");
+                Typewriter.type("You have finished every quest for now, check back soon...");
         }
     }
 

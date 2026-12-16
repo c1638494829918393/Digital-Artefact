@@ -1,13 +1,14 @@
 package menu;
 
 import java.util.Scanner;
+import logic.Typewriter;
 import logic.Enemy;
 import player.UserPlayer;
 
 public class SaveTheForestTalk {
 
     public static void start(UserPlayer player, Scanner input) {
-        System.out.println("You have chosen to talk to the wolves...");
+        Typewriter.type("You have chosen to talk to the wolves...");
 
         Enemy forestEnemy = new Enemy(50, 10, 5);
 //start negotiation or fight
@@ -19,7 +20,7 @@ public class SaveTheForestTalk {
 
         if (choice.equals("1")) {
             if (player.getIntelligence() >= 10) {
-                System.out.println("You explain in extreme, long detail the risks and morals of the forest, eventually you bore the wolves enough they just give up and decide its not worth it");
+                Typewriter.type("You explain in extreme, long detail the risks and morals of the forest, eventually you bore the wolves enough they just give up and decide its not worth it");
                 negotiationWon(player, input);
             } else {
                 System.out.println("Choose:");
@@ -29,11 +30,11 @@ public class SaveTheForestTalk {
                 String response = getChoice(input);
 
                 if (response.equals("2")) {
-                    System.out.println("The wolves realize the fire could destroy their home.");
-                    System.out.println("You successfully negotiate with the wolves, and they agree not to start the fire.");
+                    Typewriter.type("The wolves realize the fire could destroy their home.");
+                    Typewriter.type("You successfully negotiate with the wolves, and they agree not to start the fire.");
                     negotiationWon(player, input);
                 } else {
-                    System.out.println("The wolves look at you in confusion, then laugh and pick up their weapons.");
+                    Typewriter.type("The wolves look at you in confusion, then laugh and pick up their weapons.");
                     SaveTheForest.fight(player, input, forestEnemy);
                 }
             }
@@ -59,6 +60,6 @@ public class SaveTheForestTalk {
         player.changeIntelligence(10);
         player.earnPoints(10);
         player.setQuestProgress(3);
-        System.out.println("You leave the forest and see a small stall selling wares");
+        Typewriter.type("You leave the forest and see a small stall selling wares");
     }
 }

@@ -1,13 +1,14 @@
 package menu;
 
 import java.util.Scanner;
+import logic.Typewriter;
 import logic.Enemy;
 import player.UserPlayer;
 
 public class SaveTheCastleTalk {
 
     public static void start(UserPlayer player, Scanner input) {
-        System.out.println("You have chosen to talk to the wolves...");
+        Typewriter.type("You have chosen to talk to the wolves...");
 
         Enemy castleEnemy = new Enemy(60, 15, 5);
         // negotiation or fight
@@ -19,22 +20,22 @@ public class SaveTheCastleTalk {
 
         if (choice.equals("1")) {
             if (player.getIntelligence() >= 20) {
-                System.out.println("The wolves are amazed at the detail and back off.  ");
+                Typewriter.type("The wolves listen to you blabber on about the morals and ethics of town raiding, evetually they forget why they are here and run off  ");
                 negotiationWon(player, input);
             } else {
                 System.out.println("Choose:");
                 System.out.println("1. uh.. please stop?");
-                System.out.println("2. Your friends have all left you.");
+                System.out.println("2. Your friends have all left you, I spoke to them before and they have abandoned the plan");
 
                 String response = getChoice(input);
 
                 if (response.equals("2")) {
-                    System.out.println("the wolves stare back at you in what was at first disbelief.");
-                    System.out.println(
+                    Typewriter.type("the wolves stare back at you in what was at first disbelief.");
+                    Typewriter.type(
                             "They realise the forest should be on fire by now, and that they have truly been left behind");
                     negotiationWon(player, input);
                 } else {
-                    System.out.println(
+                    Typewriter.type(
                             "Your cowardly words enrage the fighter wolves, they decide to finish off the work they started.");
                     SaveTheCastle.fight(player, input, castleEnemy);
                 }
@@ -61,7 +62,7 @@ public class SaveTheCastleTalk {
         player.changeIntelligence(10);
         player.earnPoints(10);
         player.setQuestProgress(4);
-        System.out.println(
+        Typewriter.type(
                 "The lord has been alerted to the incoming attack, and has asked for reinforcements from the capital");
     }
 }

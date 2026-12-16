@@ -1,6 +1,7 @@
 package menu;
 
 import java.util.Scanner;
+import logic.Typewriter;
 import logic.Enemy;
 import logic.Fight;
 import player.UserPlayer;
@@ -13,15 +14,15 @@ public class SaveTheCastle {
         Enemy enemy = new Enemy(60, 15, 5);
 
         // player gets to castle to warn lord
-        System.out.println(
+        Typewriter.type(
                 "you run out of the forest, you need to warn the town\n"
                         + "the guards must be alerted...");
-        System.out.println(" you run to the steps of the castle, soldiers already engage in a standoff with the standing wolves, these ones in armour and holding wooden spears ");
+        Typewriter.type(" you run to the steps of the castle, soldiers already engage in a standoff with the standing wolves, these ones in armour and holding wooden spears ");
 
         System.out.println("1. Hey you have to stop this right now");
         System.out.println("2. Join the fight ");
 
-        playerChoice = input.nextLine().trim();
+        playerChoice = SaveTheCastleTalk.getChoice(input);
         switch (playerChoice) {
             case "1":
                 SaveTheCastleTalk.start(player, input);
@@ -43,7 +44,7 @@ public class SaveTheCastle {
             player.changeStrength(10);
             player.earnPoints(10);
             player.setQuestProgress(4);
-            System.out.println("With the wolves defeated, you alert the lord about the attack.");
+            Typewriter.type("With the wolves defeated, you alert the lord about the attack.");
         }
     }
 }

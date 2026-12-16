@@ -1,6 +1,7 @@
 package menu;
 
 import java.util.Scanner;
+import logic.Typewriter;
 import logic.Enemy;
 import logic.Fight;
 import player.UserPlayer;
@@ -15,8 +16,13 @@ public class DragonFight {
     };
 
     public static void start(UserPlayer player, Scanner input) {
-        System.out.println("The lord's reinforcements never come... instead a shadow covers the castle.");
-        System.out.println("The Dragon Emperor lands in front of you. 'Who dares stand in my way?'");
+        Typewriter.type("The lord orders the guard to ring the bell\n"
+                + "... panic spreads across the city as everyone rushes to a safe place\n"
+                + "the lord, thankful of your attempts to save his city, has asked you to stay at the castle and help guard him, you accepted\n"
+                + "in the distance you hear a deafening roar, you look to the twilight sky and see.. a dragon?!");
+        Typewriter.type(
+                "The Dragon lands in front of you, and introduces himself, he does not seem happy you managed to get rid of his wolf army\n"
+                        + "'Who dares stand in my way?'");
 
         // work out which options the player has unlocked
         boolean canJoke = player.getIntelligence() >= 30;
@@ -25,15 +31,15 @@ public class DragonFight {
 
         // no way to deal with the dragon means game over
         if (!canJoke && !canFight && !canGiveCake) {
-            System.out.println("You have nothing that can stop the Dragon Emperor...");
+            Typewriter.type("You have nothing that can stop the Dragon Emperor...");
             player.changeHealth(-player.getHealth());
             return;
         }
 
         System.out.println("What do you do?");
-        System.out.println("1. Tell a joke (needs 30 intelligence)");
-        System.out.println("2. Fight the dragon (needs 30 strength)");
-        System.out.println("3. Offer the cake (needs a cake from the shop)");
+        System.out.println("1. Reason with the emperor, he seems wise and old");
+        System.out.println("2. Fight, its all you know");
+        System.out.println("3. Offer him a snack");
 
         // keeps asking until the player picks an option they have unlocked
         boolean done = false;
@@ -50,7 +56,7 @@ public class DragonFight {
                 giveCake(player);
                 done = true;
             } else if (choice.equals("1") || choice.equals("2") || choice.equals("3")) {
-                System.out.println("You aren't ready for that yet, choose something else.");
+                System.out.println("You aren't clever/strong enough yet, or you don't have what he wants.");
             } else {
                 System.out.println("Please choose 1, 2 or 3.");
             }
@@ -59,14 +65,15 @@ public class DragonFight {
 
     static void tellJoke(UserPlayer player) {
         int pick = (int) (Math.random() * jokes.length);
-        System.out.println("You clear your throat... '" + jokes[pick] + "'");
-        System.out.println("The Dragon Emperor laughs so hard the castle shakes. He flies away chuckling.");
+        Typewriter.type("You clear your throat... '" + jokes[pick] + "'");
+        Typewriter.type(
+                "The Dragon looks at you confused, then the joke hits, He laughs so hard he decides to leave you alone and fly away. Forgetting his plot to take over the city");
         dragonBeaten(player);
     }
 
     static void fightDragon(UserPlayer player, Scanner input) {
         Enemy dragon = new Enemy(180, 25, 10);
-        System.out.println("starting fight...");
+        System.out.println("You are brave but the blood of your enemies fuels you...");
         Fight.start(player, dragon, input);
         if (dragon.getEnemyHealth() <= 0) {
             dragonBeaten(player);
@@ -75,8 +82,14 @@ public class DragonFight {
 
     static void giveCake(UserPlayer player) {
         player.setHasCake(false);
-        System.out.println("You hold out the cake. The Dragon Emperor sniffs it... and swallows it whole.");
-        System.out.println("'Nobody has ever brought me cake before,' he says, and leaves peacefully.");
+        Typewriter.type(
+                "You pull out the cake, with the intention to eat it yourself. This distracts the dragon and he looks at you enviously");
+        Typewriter.type("'i-is that cake' he asks, almost sheepishly");
+        Typewriter.type(
+                "you offer the dragon the cake, you dont really have a choice and you feel kinda sad about giving up the cake");
+        Typewriter.type(
+                "The dragon is somewhat pleased by this unwilling offering, looking around at how his army has scattered, it abandons all pride and flies away,\n"
+                        + "but something tells you he will be back ");
         dragonBeaten(player);
     }
 
@@ -85,6 +98,6 @@ public class DragonFight {
         player.earnPoints(50);
         player.setQuestProgress(5);
         player.setGameCompleted(true);
-        System.out.println("*** YOU WIN - the City of Willow is saved! ***");
+        Typewriter.type("*** you win! For now... ***");
     }
 }
