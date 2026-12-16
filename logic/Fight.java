@@ -29,7 +29,7 @@ public class Fight {
 
             // Enemy attack
             if (enemy.getEnemyHealth() > 0) {
-                int enemyDamage = (int) (Math.random() * 15) + 1;
+                int enemyDamage = (int) (Math.random() * enemy.getEnemyStrength()) + 1; // stronger enemies hit harder
                 if (defending) {
                     enemyDamage = enemyDamage / 2;
                 }

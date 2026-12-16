@@ -61,7 +61,7 @@ public class Menu {
                 default:
                     System.out.println("Choose a valid option");
             }
-        } while (menuisrunning && player.getHealth() > 0);
+        } while (menuisrunning && player.getHealth() > 0 && !player.getGameCompleted());
 
         // the loop also stops if the player runs out of health in a fight
         if (player.getHealth() <= 0) {
@@ -89,10 +89,13 @@ public class Menu {
             case 3:
                 SaveTheCastle.start(player, input);
                 break;
+            case 4:
+                DragonFight.start(player, input);
+                break;
+
             default:
                 System.out.println("You have finished every quest for now, check back soon...");
         }
     }
-
 
 }

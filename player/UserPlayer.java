@@ -8,8 +8,10 @@ public class UserPlayer {
     private int health = 100;
     private String playerName;
     private int questProgress = 1; // which quest the player is on, 1 = save the pup
+    private boolean gameCompleted = false; // set to true when the dragon is beaten
     private boolean hasCake = false; // boolean to check if player has bought from shop
-// constructor
+    // constructor
+
     public void setPlayerName(String name) {
         playerName = name;
     }
@@ -17,7 +19,6 @@ public class UserPlayer {
     public String getPlayerName() {
         return playerName;
     }
-
 
     public int getIntelligence() {
         return intelligence;
@@ -34,7 +35,8 @@ public class UserPlayer {
     public int getHealth() {
         return health;
     }
-        public int getQuestProgress() {
+
+    public int getQuestProgress() {
         return questProgress;
     }
 
@@ -50,7 +52,7 @@ public class UserPlayer {
         hasCake = cake;
     }
 
-// methods to change player stats
+    // methods to change player stats
     public void changeIntelligence(int amount) {
         intelligence = Math.max(0, Math.min(100, intelligence + amount));
     }
@@ -58,7 +60,7 @@ public class UserPlayer {
     public void changeHealth(int amount) {
         health = Math.max(0, Math.min(100, health + amount));
     }
-    
+
     public void changePoints(int amount) {
         points = Math.max(0, points + amount);
     }
@@ -72,5 +74,13 @@ public class UserPlayer {
     public void changeStrength(int amount) {
         strength = Math.max(0, Math.min(100, strength + amount));
     }
-    
+
+    public boolean getGameCompleted() {
+        return gameCompleted;
+    }
+
+    public void setGameCompleted(boolean completed) {
+        gameCompleted = completed;
+    }
+
 }
