@@ -11,6 +11,7 @@ public class userPlayer {
     private int health = 100;
     private String playerName;
     private int questProgress = 1; // which quest the player is on, 1 = save the pup
+    private boolean hasCake = false; // boolean to check if player has bought from shop
 // constructor
     public void setPlayerName(String name) {
         playerName = name;
@@ -42,6 +43,14 @@ public class userPlayer {
 
     public void setQuestProgress(int quest) {
         questProgress = quest;
+    }
+
+    public boolean getHasCake() {
+        return hasCake;
+    }
+
+    public void setHasCake(boolean cake) {
+        hasCake = cake;
     }
 
 // methods to change player stats

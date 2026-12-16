@@ -14,16 +14,15 @@ public class menu {
 
     public static void main(String[] args) {
         // variables for the player
-         Scanner input = new Scanner(System.in);
+        Scanner input = new Scanner(System.in);
         userPlayer player = new userPlayer();
 
-          // variables for quest management
-         String playerName;
+        // variables for quest management
+        String playerName;
         // static int luck = (int) (Math.random() * 51);
         // static int points = 0;
         // static int Health = 100;
 
-      
         int menuChoice;
         boolean menuisrunning = true;
 
@@ -36,7 +35,8 @@ public class menu {
         do {
             // context menu
             System.out.println("*********************************************");
-            System.out.println("Health: " + player.getHealth() + " | Intelligence: " + player.getIntelligence() + " | Strength: " + player.getStrength());
+            System.out.println("Health: " + player.getHealth() + " | Intelligence: " + player.getIntelligence()
+                    + " | Strength: " + player.getStrength());
             System.out.println("You have " + player.getPoints() + " in reward points");
             System.out.println("press 1 to continue your quest");
             System.out.println("press 2 to list all quest options");
@@ -49,19 +49,19 @@ public class menu {
                 System.out.println("Please choose a valid choice");
                 input.next();
             }
-// get the menu choice from the user
+            // get the menu choice from the user
             menuChoice = input.nextInt();
             input.nextLine();
-// switch statement to handle menu choices
+            // switch statement to handle menu choices
             switch (menuChoice) {
                 case 1:
-                continueQuest(player, input);
+                    continueQuest(player, input);
                     break;
                 case 2:
                     questList.printQuests(player.getQuestProgress());
                     break;
                 case 3:
-                    shop();
+                    shop.open(player, input);
                     break;
                 case 0:
                     System.out.println("Leaving the game");
@@ -78,14 +78,15 @@ public class menu {
         }
 
         // testing points varibles have updated and or changed
-        //System.out.println("luck is " + luck);
-        //System.out.println("points are " + player.getPoints());
-        //System.out.println("Health is " + player.getHealth());
-       // System.out.println("intelligence is " + player.getIntelligence());
+        // System.out.println("luck is " + luck);
+        // System.out.println("points are " + player.getPoints());
+        // System.out.println("Health is " + player.getHealth());
+        // System.out.println("intelligence is " + player.getIntelligence());
 
     }
-//menu options link to methods
-       //continues players progress
+
+    // menu options link to methods
+    // continues players progress
     static void continueQuest(userPlayer player, Scanner input) {
         switch (player.getQuestProgress()) {
             case 1:
@@ -105,5 +106,5 @@ public class menu {
     static void shop() {
         System.out.println("Going to the shop");
     }
-}
 
+}

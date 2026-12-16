@@ -52,11 +52,11 @@ public class savetheforestP {
         return choice;
     }
 
-    // add points for both negotiation and fight win
+    // add points for both negotiation 
     public static void negotiationWon(userPlayer player, Scanner input) {
         player.changeIntelligence(10);
         player.earnPoints(10);
         player.setQuestProgress(3);
-        savetheCastle.start(player, input);
+        System.out.println("You leave the forest and see a small stall selling wares");
     }
 }

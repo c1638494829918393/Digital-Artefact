@@ -43,7 +43,7 @@ public class saveTheForest {
             player.changeStrength(10);
             player.earnPoints(10);
             player.setQuestProgress(3);
-            savetheCastle.start(player, input);
+             System.out.println("You leave the forest and see a small stall selling wares");
         }
     }
 
