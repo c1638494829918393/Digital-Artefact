@@ -46,7 +46,7 @@ public class userPlayer {
 
 // methods to change player stats
     public void changeIntelligence(int amount) {
-        intelligence = Math.max(0, Math.min(10, intelligence + amount));
+        intelligence = Math.max(0, Math.min(100, intelligence + amount));
     }
 
     public void changeHealth(int amount) {
@@ -64,7 +64,7 @@ public class userPlayer {
     }
 
     public void changeStrength(int amount) {
-        strength = Math.max(0, Math.min(10, strength + amount));
+        strength = Math.max(0, Math.min(100, strength + amount));
     }
     
 }

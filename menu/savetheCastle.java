@@ -3,38 +3,50 @@ import java.util.Scanner;
 public class savetheCastle {
 
     public static void start(userPlayer player, Scanner input) {
-        enemy castleEnemy = new enemy(60, 12, 5);
+        // create a enemy 
+        String playerChoice;
+        enemy enemy = new enemy(60, 15, 5);
 
-        System.out.println("You hurry to the castle to warn the lord about the wolves.");
-        System.out.println("You find wolves in the courtyard, moving among the guards.");
-        System.out.println("Press 1 to try to negotiate with the wolves.");
-        System.out.println("Press 2 to fight the wolves.");
+        // player gets to castle to warn lord
+        System.out.println(
+                "you run out of the forest, you need to warn the town\n"
+                        + "the guards must be alerted...");
+        System.out.println(" you run to the steps of the castle, soldiers already engage in a standoff with the standing wolves, these ones in armour and holding wooden spears ");
 
-        String playerChoice = input.nextLine();
+        System.out.println("1. Hey you have to stop this right now'");
+        System.out.println("2. Join the fight ");
+
+         playerChoice = input.nextLine().trim();
         switch (playerChoice) {
             case "1":
                 savetheCastleP.start(player, input);
                 break;
             case "2":
-                fight(player, input, player.getHealth(), player.getIntelligence(),
-                        player.getStrength(), castleEnemy);
+                fight(player, input, player.getHealth(), player.getIntelligence(), player.getStrength(), enemy);
                 break;
             default:
                 System.out.println("Please choose 1 or 2.");
         }
+
     }
 
+    // method to handle the fight sequence
     static void fight(userPlayer player, Scanner input, int playerHealth, int intelligence,
             int strength, enemy enemy) {
-        System.out.println("You defend the castle from the wolves.");
+        System.out.println("starting fight...");
         fight.start(player.getPlayerName(), playerHealth, enemy, intelligence, strength, input);
         if (enemy.getEnemyHealth() <= 0) {
-            System.out.println("With the wolves defeated, you alert the lord about the attack.");
-            player.setQuestProgress(4);
+            player.changeStrength(10);
+            player.earnPoints(10);
+            player.setQuestProgress(3);
+            savetheCastle.start(player, input);
         }
     }
 
-    static void savetheCastleP(userPlayer player, Scanner input) {
-        savetheCastleP.start(player, input);
+    static void savetheforestP(userPlayer player, Scanner input) {
+        savetheforestP.start(player, input);
     }
+
+
+
 }

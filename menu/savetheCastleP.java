@@ -2,44 +2,61 @@ import java.util.Scanner;
 
 public class savetheCastleP {
 
-       public static void start(userPlayer player, Scanner input) {
-        if (player.getIntelligence() >= 10) {
-            System.out.println("You explain the danger clearly, and the wolves agree to stand down.");
-        } else {
-            System.out.println("The wolves are wary and need more convincing.");
-            System.out.println("1. Explain that the forest is their home.");
-            System.out.println("2. Warn that the fire could spread to the castle.");
+    public static void start(userPlayer player, Scanner input) {
+        System.out.println("You have chosen to talk to the wolves...");
 
-            String argument = readChoice(input);
-            if (argument.equals("1")) {
-                System.out.println("The wolves admit they care about the forest, but remain uncertain.");
+        enemy forestEnemy = new enemy(50, 10, 5);
+// negotiation or fight
+        System.out.println("What do you say?");
+        System.out.println("1. Explain in great detail ");
+        System.out.println("2. Your friends have already left, its just you.");
+
+        String choice = getChoice(input);
+
+        if (choice.equals("1")) {
+            if (player.getIntelligence() >= 20) {
+                System.out.println("The wolves are amazed at the detail and back off.  ");
+                negotiationWon(player, input);
             } else {
-                System.out.println("The wolves worry that the fire could endanger them too.");
+                System.out.println("Choose:");
+                System.out.println("1. uh.. please stop?");
+                System.out.println("2. Your fri.");
+
+                String response = getChoice(input);
+
+                if (response.equals("2")) {
+                    System.out.println("The wolves realize the fire could destroy their home.");
+                    System.out.println("You successfully negotiate with the wolves, and they agree not to start the fire.");
+                    negotiationWon(player, input);
+                } else {
+                    System.out.println("The wolves look at you in confusion, then laugh and pick up their weapons.");
+                    saveTheForest.fight(player, input, player.getHealth(),
+                            player.getIntelligence(), player.getStrength(), forestEnemy);
+                }
             }
-
-            System.out.println("Make one final argument:");
-            System.out.println("1. Offer to help protect the forest.");
-            System.out.println("2. Remind them the fire could destroy their dens.");
-            readChoice(input);
-
-            System.out.println("The wolves agree to stop the attack.");
+        } else {
+            saveTheForest.fight(player, input, player.getHealth(),
+                    player.getIntelligence(), player.getStrength(), forestEnemy);
         }
-
-        // both ways of talking the wolves down end here, so the reward is only written once
-        System.out.println("The lord is alerted to the incoming attack.");
-        player.changeIntelligence(10);
-        player.earnPoints(10);
-        player.setQuestProgress(4);
     }
 
-    private static String readChoice(Scanner input) {
-        String choice;
-        do {
-            choice = input.nextLine();
-            if (!choice.equals("1") && !choice.equals("2")) {
-                System.out.println("Please choose 1 or 2.");
-            }
-        } while (!choice.equals("1") && !choice.equals("2"));
+    // keeps asking until the player types 1 or 2, then gives back their answer
+    public static String getChoice(Scanner input) {
+        String choice = input.nextLine().trim();
+
+        while (!choice.equals("1") && !choice.equals("2")) {
+            System.out.println("Please choose 1 or 2.");
+            choice = input.nextLine().trim();
+        }
+
         return choice;
+    }
+
+    // add points for both negotiation and fight win
+    public static void negotiationWon(userPlayer player, Scanner input) {
+        player.changeIntelligence(10);
+        player.earnPoints(10);
+        player.setQuestProgress(3);
+        savetheCastle.start(player, input);
     }
 }
